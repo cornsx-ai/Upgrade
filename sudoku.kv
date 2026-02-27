@@ -1,0 +1,72 @@
+<HomeScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        Label:
+            text: 'Sudoku App'
+            size_hint: 1, None
+            height: 100
+            font_size: '20sp'
+        Label:
+            text: "Wins: " + str(app.wins) + ",Losses: " + str(app.losses)
+            font_size: '20sp'
+
+        Button:
+            text: 'Start Sudoku'
+            on_press: app.go_to_board()
+
+<Board>:
+    #how to create 3x3 boards visually
+    BoxLayout:
+        orientation: 'vertical'
+        Label:
+            text: "Wins: " + str(app.shared_data['wins']) + ",Losses: " + str(app.shared_data['losses'])
+            size_hint: 1, None
+        GridLayout:
+            id: board_container
+            rows: 3
+            cols: 3
+            size_hint: 1, 0.85
+            spacing : 5
+
+        ProgressBar:
+            id: progress_bar
+            max: 100
+            value: 0
+            size_hint_y: None
+            height: 20
+
+<VictoryPopup@Popup>:
+    title: "Victory"
+    size_hint: 0.6, 0.4
+    auto_dismiss: False
+
+    BoxLayout:
+        orientation: "vertical"
+        spacing: 10
+        padding: 10
+
+        Label:
+            text: "🏆 Puzzle Completed!"
+
+        Button:
+            text: "Return Home"
+            on_press:
+                root.dismiss()
+
+<LossPopup@Popup>:
+    title: "Loss"
+    size_hint: 0.6, 0.4
+    auto_dismiss: False
+
+    BoxLayout:
+        orientation: "vertical"
+        spacing: 10
+        padding: 10
+
+        Label:
+            text: "🏆 LOST! TRY AGAIN"
+
+        Button:
+            text: "Return Home"
+            on_press:
+                root.dismiss()
